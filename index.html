@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SV-SHOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,400&family=Noto+Sans+Thai:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header id="header">
+    <!-- Logo ซ้าย -->
+    <div class="header-logo">
+      <a href="#" class="logo-link" onclick="showPage('home')">
+        <span class="logo-icon">🌸</span>
+        <span class="logo-text">SV-SHOP</span>
+      </a>
+    </div>
+
+    <!-- Search กลาง -->
+    <div class="header-search">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="ຄົ້າຫາສີນຄ້າ" oninput="handleSearch(this.value)" />
+        <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+      </div>
+      <!-- Search Dropdown -->
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+
+    <!-- Nav ขวา -->
+    <nav class="header-nav">
+      <button class="nav-btn active" id="nav-home" onclick="showPage('home')">ໜ້າຫລັກ</button>
+      <button class="nav-btn" id="nav-news" onclick="showPage('news')">ຂ່າວສານ</button>
+      <button class="nav-btn" id="nav-shop" onclick="showPage('shop')">ສຶນຄ້າ</button>
+      <button class="nav-cart" onclick="toggleCart()">
+        🛒 <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ========== PAGE: HOME ========== -->
+  <main id="page-home" class="page active">
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">New Season 2026 ✦</p>
+        <h1 class="hero-title">ສີນຄ້າທີ່ເຈົ້າ<br><em>ໄວ້ໃຈ</em></h1>
+        <p class="hero-sub">ຄໍເລັກຊັ່ນໃໝ່ມາເເລ້ວ!</p>
+        <div class="hero-actions">
+          <button class="btn-pink" onclick="showPage('shop')">ຊື້ເລີຍ →</button>
+          <button class="btn-ghost" onclick="showPage('shop')">ເບີ່ງຄໍເລັກຊັ່ນ</button>
+        </div>
+      </div>
+      <div class="hero-float">
+        <div class="float-card f1">🧥 New Arrivals</div>
+        <div class="float-card f2">👗 -30% Off</div>
+        <div class="float-card f3">👜 Free Ship</div>
+      </div>
+    </section>
+
+    <!-- Category Quick -->
+    <section class="section-pad">
+      <h2 class="section-title">ໝວດໝູ່ສີນຄ້າ</h2>
+      <div class="category-row">
+        <div class="cat-card" onclick="filterCategory('ເສື້ອ')">
+          <div class="cat-icon">👕</div>
+          <span>ເສື້ອ</span>
+        </div>
+        <div class="cat-card" onclick="filterCategory('ສົ້ງ')">
+          <div class="cat-icon">👖</div>
+          <span>ສົ້ງ</span>
+        </div>
+        <div class="cat-card" onclick="filterCategory('ເຄື່ອງປະດັບ')">
+          <div class="cat-icon">👗</div>
+          <span>ເຄື່ອງປະດັບ</span>
+        </div>
+        <div class="cat-card" onclick="filterCategory('ເສື້ອກັນຫນາວ')">
+          <div class="cat-icon">🧥</div>
+          <span>ເສື້ອກັນຫນາວ</span>
+        </div>
+        <div class="cat-card" onclick="filterCategory('ກະເປົາ')">
+          <div class="cat-icon">👜</div>
+          <span>ກະເປົາ</span>
+        </div>
+        <div class="cat-card" onclick="filterCategory('ເກີບ')">
+          <div class="cat-icon">👟</div>
+          <span>ເກີບ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section-pad bg-soft">
+      <h2 class="section-title">ສິນຄ້າເເນະນຳ</h2>
+      <div class="products-grid" id="homeFeatured"></div>
+      <div style="text-align:center;margin-top:32px">
+        <button class="btn-pink" onclick="showPage('shop')">ເບີ່ງສິນຄ້າທັງໝົດ →</button>
+      </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="section-pad">
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">🚚</div>
+          <h3>ສົ່ງຟຣີທົ່ວນະຄອນຫລວງວຽງຈັນ</h3>
+          <p>ຊື້ຄົບ 500.000 kip ສົ່ງຟຣີທຸກອໍເດີ</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">↩️</div>
+          <h3>ຮັບປະກິນສີນຄ້າ</h3>
+          <p>ບໍ່ຕົງປົກຍິນດີຄື່ນເງຶນ</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">✨</div>
+          <h3>ຄູນນະພາບສຸດ Premium</h3>
+          <p>ວັດສະດູຄຸນນະພາບ ໃສ່ສະບາຍ ສະດວກ</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💬</div>
+          <h3>ບໍລິການ ທູກໆວັນຈັນ-ເສົາ</h3>
+          <p>ເປີດ 9:00 - 19:00</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PAGE: NEWS ========== -->
+  <main id="page-news" class="page">
+    <section class="section-pad">
+      <div class="news-header">
+        <p class="section-eyebrow">ປະກາດເເລະຂ່າວສານ</p>
+        <h2 class="section-title">📢 ຂ່າວຈາກທາງຮ້ານ</h2>
+        <p class="section-sub">ໂປຣໂມຊັ່ນ ເເລະ ສ່ວນຫລູດ </p>
+      </div>
+
+      <div class="news-list" id="newsList">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PAGE: SHOP ========== -->
+  <main id="page-shop" class="page">
+
+    <!-- Promo Banner Slider -->
+    <div class="promo-slider" id="promoSlider">
+      <div class="promo-slides" id="promoSlides">
+        <div class="promo-slide slide-new">
+          <div class="promo-content">
+            <span class="promo-tag">✦ ຄໍເລັກຊັ່ນໃຫມ່</span>
+            <h2>SV-SHOP NEW 2026</h2>
+            <p>ສີສັນສົດໃສ ຕ້ອນຮັບຫນ້າຮ້ອນ!</p>
+            <button class="btn-white" onclick="filterCategory('ชุดเดรส')">ເບີ່ງຄໍເລັກຊັ່ນ →</button>
+          </div>
+          <div class="promo-emoji">🌸🌺🌼</div>
+        </div>
+        <div class="promo-slide slide-sale">
+          <div class="promo-content">
+            <span class="promo-tag">🔥 ໂປຣໂມຊັ່ນ</span>
+            <h2>ລົດສູງສູດ 25%</h2>
+            <p>ສີນຄ້າຄັດມາພິເສດ ລົດລາຄາຊ່ວງນີ້ ເທົ່ານັ້ນ!</p>
+            <button class="btn-white" onclick="filterSale()">ເບິ່ງສິນຄ້າລົດລາຄາ →</button>
+          </div>
+          <div class="promo-emoji">🛍️💸✨</div>
+        </div>
+        <div class="promo-slide slide-member">
+          <div class="promo-content">
+            <span class="promo-tag">👑 ສະມາຊິກ VIP</span>
+            <h2>ຮັບ Point 2 ເທົ່າ</h2>
+            <p>ສັ່ງຊື້ມື້ນີ້ມີໂອກາດຮັບສ່ວນລົດເພີ່ມ</p>
+            <button class="btn-white">ສະມັກສະມາຊິກ →</button>
+          </div>
+          <div class="promo-emoji">🌟⭐💎</div>
+        </div>
+      </div>
+      <button class="slide-prev" onclick="slideMove(-1)">‹</button>
+      <button class="slide-next" onclick="slideMove(1)">›</button>
+      <div class="slide-dots" id="slideDots"></div>
+    </div>
+
+    <!-- Filter Bar -->
+    <section class="section-pad">
+      <div class="filter-bar">
+        <div class="filter-chips" id="filterChips">
+          <button class="chip active" onclick="filterCategory('ທັງໝົດ', this)">ທັງໝົດ</button>
+          <button class="chip" onclick="filterCategory('ເສື້ອ', this)">ເສື້ອ</button>
+          <button class="chip" onclick="filterCategory('ສົ້ງ', this)">ສົ້ງ</button>
+          <button class="chip" onclick="filterCategory('ເຄື່ອງປະດັບ', this)">ເຄື່ອງປະດັບ</button>
+          <button class="chip" onclick="filterCategory('ເສື້ອກັນຫນາວ', this)">ເສື້ອກັນຫນາວ</button>
+          <button class="chip" onclick="filterCategory('ກະເປົາ', this)">ກະເປົາ</button>
+          <button class="chip" onclick="filterCategory('ເກີບ', this)">ເກີບ</button>
+          <button class="chip chip-sale" onclick="filterSale()">🔥 ລົດລາຄາ</button>
+        </div>
+        <div class="sort-select">
+          <select onchange="sortProducts(this.value)">
+            <option value="default">ລຽງລຳດັບ: ເເນະນຳ</option>
+            <option value="price-asc">ລາຄາ: ນ້ອຍ → ຫລາຍ</option>
+            <option value="price-desc">ລາຄາ: ຫລາຍ → ນ້ອຍ</option>
+            <option value="name">ຊື່ສິນຄ້າ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="shopGrid"></div>
+      <div class="no-result" id="noResult" style="display:none">
+        <div class="no-result-icon">🔍</div>
+        <p>ບໍ່ພົບສິນຄ້າ</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PRODUCT MODAL ========== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="product-modal" id="productModal">
+      <button class="modal-close" onclick="closeProductModal()">✕</button>
+      <div class="modal-body">
+        <div class="modal-left">
+          <div class="modal-img-main" id="modalImgMain"></div>
+          <div class="modal-img-thumbs" id="modalThumbs"></div>
+        </div>
+        <div class="modal-right" id="modalInfo"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NEWS MODAL ========== -->
+  <div class="modal-overlay" id="newsModalOverlay" onclick="closeNewsModal(event)">
+    <div class="news-modal" id="newsModal">
+      <button class="modal-close" onclick="closeNewsModal()">✕</button>
+      <div id="newsModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ========== CART DRAWER ========== -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>ກະຕ່າສີນຄ້າ 🛒 </h3>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <div style="font-size:3rem">🛍️</div>
+        <p>ຍັງບໍ່ມີສີນຄ້າໃນກະຕ່າ</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>ລວມທັງໝົດ</span>
+        <span id="cartTotal">฿0</span>
+      </div>
+      <button class="btn-pink" style="width:100%">ດຳເນີນການສັ່ງຊື້ →</button>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
